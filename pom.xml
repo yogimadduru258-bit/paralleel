@@ -4,10 +4,10 @@
 	<modelVersion>4.0.0</modelVersion>
 
 	<groupId>ed18ba63-f16b-4a9a-8298-7524c35e8763</groupId>
-	<artifactId>paralleel</artifactId>
+	<artifactId>sample</artifactId>
 	<version>1.0.0-SNAPSHOT</version>
 	<packaging>mule-application</packaging>
-	<name>paralleel</name>
+	<name>sample</name>
 
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -19,7 +19,7 @@
 		<!-- CloudHub deployment values: update with your own -->
 		<environment>Sandbox</environment>
 		<targetName>Cloudhub-US-East-2</targetName>
-		<app.name>paralleel</app.name>
+		<app.name>sample</app.name>
 	</properties>
 
 	<build>
@@ -38,12 +38,12 @@
 						<businessGroupId>ed18ba63-f16b-4a9a-8298-7524c35e8763</businessGroupId>
 						<target>${env.CH2_TARGET}</target>
 						<muleVersion>${app.runtime}</muleVersion>
-						<applicationName>paralleel</applicationName>
+						<applicationName>sample</applicationName>
 						<replicas>1</replicas>
 						<vCores>0.1</vCores>
 
-						<connectedAppClientId>${env.anypoint-client-id}</connectedAppClientId>
-						<connectedAppClientSecret>${env.anypoint-secret}</connectedAppClientSecret>
+						<connectedAppClientId>${ANYPOINT_CLIENT_ID}</connectedAppClientId>
+						<connectedAppClientSecret>${ANYPOINT_CLIENT_SECRET}</connectedAppClientSecret>
 						<connectedAppGrantType>client_credentials</connectedAppGrantType>
 					</cloudhub2Deployment>
 				</configuration>
