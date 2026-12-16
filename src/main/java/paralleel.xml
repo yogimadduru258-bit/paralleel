@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:secure-properties="http://www.mulesoft.org/schema/mule/secure-properties" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd
+http://www.mulesoft.org/schema/mule/secure-properties http://www.mulesoft.org/schema/mule/secure-properties/current/mule-secure-properties.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="636bdec9-c418-4679-b515-10fcb98cbd89" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<secure-properties:config name="Secure_Properties_Config" doc:name="Secure Properties Config" doc:id="cc28179c-e4bd-49d2-bb0c-bb2a562ff682" file="local.secure.properties" key="${encryption.key}" />
+	<flow name="paralleelFlow" doc:id="0a207c0a-7d4d-4b2d-9052-3f1d0be5a561" >
+		<http:listener doc:name="Listener" doc:id="ec361624-83a3-406d-9fb0-f47185b574bd" config-ref="HTTP_Listener_config" path="/par"/>
+		<logger level="INFO" doc:name="Start logger" doc:id="1609b244-65e2-42ef-aca6-f2ad5160a67f" />
+		<set-payload value="#[payload]" doc:name="Set Payload" doc:id="404a220f-9af2-4b17-b2e9-837136c42df2" />
+		<scatter-gather doc:name="Scatter-Gather" doc:id="044e1b4e-e6ac-4290-995e-ac8187fcb3f0" >
+			<route >
+				<ee:transform doc:name="Transform Message" doc:id="68245f9b-5d6b-4b12-ad8f-5565b5a47314" >
+					<ee:message >
+						<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+    country: payload.country[0],
+    status: if (payload.country[0] == "india")
+                "Season"
+            else
+                "Not Matched"
+}]]></ee:set-payload>
+					</ee:message>
+				</ee:transform>
+			</route>
+			<route >
+				<ee:transform doc:name="Transform Message" doc:id="715ef8fb-f993-4def-867a-2d434b311544" >
+					<ee:message >
+						<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+    country: payload.country[1],
+    status: if (payload.country[1] == "US")
+                "Season"
+            else
+                "Not Matched"
+}]]></ee:set-payload>
+					</ee:message>
+				</ee:transform>
+			</route>
+			<route >
+				<ee:transform doc:name="Transform Message" doc:id="c6232009-c712-4962-a3f4-bb832d610fad" >
+					<ee:message >
+						<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+    country: payload.country[2],
+    status: if (payload.country[2] == "Japan")
+                "Season"
+            else
+                "Not Matched"
+}]]></ee:set-payload>
+					</ee:message>
+				</ee:transform>
+			</route>
+		</scatter-gather>
+		<ee:transform doc:name="Transform Message" doc:id="b95c46d1-80c3-4eeb-815b-3624cda77762" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="end logger" doc:id="a0f1d76a-2cae-43c2-92e9-7d74297f3c2e" />
+	</flow>
+</mule>
